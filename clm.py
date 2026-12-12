@@ -195,6 +195,45 @@ def inspect_branch(sid, query=None, limit=3):
                 zero_reads_may_be_unreported=any(not c['cached_tokens'] for c in calls))
 
 
+def request_diff(left, right, left_request=1, right_request=1):
+    """Compare local Freehand request inputs; never print message text or trace keys."""
+    session, _ = runtime()
+    from freehand.runtime.calltrace import Reader, trace_dir
+
+    def selected(sid, number):
+        directory, _ = locate(session, sid)
+        if sid not in readers:
+            readers[sid] = Reader(trace_dir(directory))
+        trace = readers[sid]
+        if number not in trace.requests:
+            raise ValueError(f'No local request #{number}. Check the ID, request number and trace retention.')
+        record = trace.requests[number]
+        if not trace.check(number):
+            raise ValueError('Request checksum mismatch.')
+        body = trace.body(number)
+        key = record['key']
+        items = body.pop(key)
+        summary = dict(request=number, turn=record['turn'], items=len(items),
+                       response_ok=any(r.get('ok') for r in trace.responses.get(number, ())))
+        return summary, key, items, body
+
+    readers = {}
+    try:
+        a, key_a, x, frame_a = selected(left, left_request)
+        b, key_b, y, frame_b = selected(right, right_request)
+    except (OSError, KeyError, IndexError, TypeError, AttributeError, json.JSONDecodeError) as exc:
+        raise ValueError('Cannot reconstruct the recorded request. Check the local session and trace.') from exc
+    if key_a != key_b:
+        raise ValueError('These requests use different input formats.')
+    common = 0
+    for item_a, item_b in zip(x, y):
+        if item_a != item_b:
+            break
+        common += 1
+    return dict(left=a, right=b, same_frame=frame_a == frame_b,
+                common_prefix_items=common, same_input=x == y)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -202,6 +241,11 @@ def main():
     sub.add_parser('seed', help='prepare a shared template; do not resume this ID').add_argument('--file', required=True)
     sub.add_parser('branch', help='copy a seed or completed branch; print the new Freehand ID').add_argument('id')
     sub.add_parser('stats', help='count local calls after branching').add_argument('id')
+    diff = sub.add_parser('diff', help='compare recorded input items without showing their content')
+    diff.add_argument('left_id')
+    diff.add_argument('right_id')
+    diff.add_argument('--left', type=int, default=1, metavar='N', help='local request number on the left (default 1)')
+    diff.add_argument('--right', type=int, default=1, metavar='N', help='local request number on the right (default 1)')
     q = sub.add_parser('recall', help='find this branch’s own replies')
     q.add_argument('id')
     q.add_argument('query', nargs='?', default='')
@@ -220,6 +264,8 @@ def main():
         print(seed(args.file))
     elif args.cmd == 'branch':
         print(branch(args.id))
+    elif args.cmd == 'diff':
+        print(json.dumps(request_diff(args.left_id, args.right_id, args.left, args.right), indent=2))
     else:
         print(json.dumps(inspect_branch(args.id, getattr(args, 'query', None), getattr(args, 'limit', 3)),
                          ensure_ascii=False, indent=2))

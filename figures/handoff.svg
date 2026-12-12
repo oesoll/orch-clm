@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="408" viewBox="0 0 960 408" role="img" aria-labelledby="title desc">
+<title id="title">What travels with a fork?</title><desc id="desc">Four next requests, recorded offline. Only the fork made after the edit drops the old rows.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect width="960" height="408" fill="#fbfcfd"/>
+<text x="32" y="43" font-size="30" fill="#102738" font-weight="700" text-anchor="start">What travels with a fork?</text>
+<text x="32" y="77" font-size="20" fill="#486274" font-weight="400" text-anchor="start">The parent drops three old rows. All four workers get the same question after the edit.</text>
+<text x="32" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="start">Start from</text>
+<text x="329" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="middle">Kept fact</text>
+<text x="468" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="middle">Old rows</text>
+<text x="608" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="middle">Task</text>
+<text x="740" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="middle">Finding</text>
+<text x="871" y="126" font-size="19" fill="#486274" font-weight="700" text-anchor="middle">Revision</text>
+<rect x="32" y="138" width="896" height="1" rx="0" fill="#d5e0e6"/>
+<text x="32" y="173" font-size="21" fill="#102738" font-weight="700" text-anchor="start">Fresh from seed</text>
+<rect x="287" y="148" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="329" y="172" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="426" y="148" width="84" height="34" rx="7" fill="#fce9df"/>
+<text x="468" y="172" font-size="20" fill="#a34018" font-weight="700" text-anchor="middle">3</text>
+<rect x="566" y="148" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="608" y="172" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="698" y="148" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="740" y="172" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="829" y="148" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="871" y="172" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="32" y="192" width="896" height="1" rx="0" fill="#d5e0e6"/>
+<text x="32" y="227" font-size="21" fill="#102738" font-weight="700" text-anchor="start">Forward one reply</text>
+<rect x="287" y="202" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="329" y="226" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="426" y="202" width="84" height="34" rx="7" fill="#fce9df"/>
+<text x="468" y="226" font-size="20" fill="#a34018" font-weight="700" text-anchor="middle">3</text>
+<rect x="566" y="202" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="608" y="226" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="698" y="202" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="740" y="226" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="829" y="202" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="871" y="226" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="32" y="246" width="896" height="1" rx="0" fill="#d5e0e6"/>
+<text x="32" y="281" font-size="21" fill="#102738" font-weight="700" text-anchor="start">Fork before edit</text>
+<rect x="287" y="256" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="329" y="280" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="426" y="256" width="84" height="34" rx="7" fill="#fce9df"/>
+<text x="468" y="280" font-size="20" fill="#a34018" font-weight="700" text-anchor="middle">3</text>
+<rect x="566" y="256" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="608" y="280" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="698" y="256" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="740" y="280" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="829" y="256" width="84" height="34" rx="7" fill="#fbfcfd"/>
+<text x="871" y="280" font-size="20" fill="#486274" font-weight="700" text-anchor="middle">—</text>
+<rect x="32" y="300" width="896" height="1" rx="0" fill="#d5e0e6"/>
+<text x="32" y="335" font-size="21" fill="#102738" font-weight="700" text-anchor="start">Fork after edit</text>
+<rect x="287" y="310" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="329" y="334" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="426" y="310" width="84" height="34" rx="7" fill="#def3ed"/>
+<text x="468" y="334" font-size="20" fill="#006c59" font-weight="700" text-anchor="middle">0</text>
+<rect x="566" y="310" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="608" y="334" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="698" y="310" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="740" y="334" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="829" y="310" width="84" height="34" rx="7" fill="#e6effd"/>
+<text x="871" y="334" font-size="20" fill="#2356a1" font-weight="700" text-anchor="middle">Yes</text>
+<rect x="32" y="354" width="896" height="1" rx="0" fill="#d5e0e6"/>
+<text x="32" y="387" font-size="16" fill="#486274" font-weight="700" text-anchor="start">OFFLINE   /   Freehand 0.1.5</text>
+<text x="928" y="387" font-size="17" fill="#486274" font-weight="400" text-anchor="end">Scripted requests and replies   ·   —  absent</text>
+</svg>

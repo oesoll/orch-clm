@@ -1,0 +1,38 @@
+[
+  {
+    "route": "fresh",
+    "kept_fact": true,
+    "old_rows": 3,
+    "parent_task": false,
+    "finding": false,
+    "revision": false,
+    "prior_replies": 0
+  },
+  {
+    "route": "excerpt",
+    "kept_fact": true,
+    "old_rows": 3,
+    "parent_task": false,
+    "finding": true,
+    "revision": false,
+    "prior_replies": 0
+  },
+  {
+    "route": "fork-before",
+    "kept_fact": true,
+    "old_rows": 3,
+    "parent_task": true,
+    "finding": true,
+    "revision": false,
+    "prior_replies": 1
+  },
+  {
+    "route": "fork-after",
+    "kept_fact": true,
+    "old_rows": 0,
+    "parent_task": true,
+    "finding": true,
+    "revision": true,
+    "prior_replies": 2
+  }
+]

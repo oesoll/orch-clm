@@ -57,7 +57,9 @@ def working_directory(path):
         os.chdir(original)
 
 
-def capture():
+@contextmanager
+def offline_session(brief_text):
+    """Yield a seed ID and a branch factory inside a disposable Freehand home."""
     with (TemporaryDirectory() as home,
           patch.dict(os.environ, clear=True, HOME=home, USERPROFILE=home,
                      FREEHAND_HOME=str(Path(home) / ".freehand"), LOGNAME="demo"),
@@ -82,11 +84,15 @@ def capture():
                                         auth="none", stream=False, status_line=False))
             session.set_trust(Path.cwd(), True)
             brief = Path("brief.txt")
-            brief.write_text(SEED, encoding="utf-8")
-            seed = clm.seed(brief)
-            a, b = worker(seed), worker(seed)
-            requests = {"B first": turn(b, B, "B noted"), "A first": turn(a, A, "A noted")}
-            c = worker(b.h.name)
+            brief.write_text(brief_text, encoding="utf-8")
+            yield clm.seed(brief), worker
+
+
+def capture():
+    with offline_session(SEED) as (seed, worker):
+        a, b = worker(seed), worker(seed)
+        requests = {"B first": turn(b, B, "B noted"), "A first": turn(a, A, "A noted")}
+        c = worker(b.h.name)
         drop_old_rows(a.h / "transcript.json")  # Freehand reloads it on submit.
         for name, agent in [("A edited", a), ("B unchanged", b), ("C fork of B", c)]:
             requests[name] = turn(agent, FOLLOW_UP, "Done")
