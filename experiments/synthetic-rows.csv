@@ -1,0 +1,8 @@
+branch,parent,initial_reference_rows,rows_in_final_shared_item
+A,,460,0
+B,,460,460
+C,B,460,460
+D,C,460,460
+E,,460,460
+F,,460,460
+G,E,460,460
